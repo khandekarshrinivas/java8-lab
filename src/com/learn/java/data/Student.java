@@ -18,6 +18,12 @@ public class Student {
         this.activities = activities;
     }
 
+    public Student() {}
+
+    public Student(String studentName) {
+        name = studentName;
+    }
+
     public String getGender() {
         return gender;
     }
