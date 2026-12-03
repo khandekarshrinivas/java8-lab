@@ -1,0 +1,38 @@
+package com.learn.java.functionalInterfaces;
+
+import com.learn.java.data.Student;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.function.Supplier;
+
+public class SupplierExample {
+
+    static Supplier<Student> studentSupplier = () -> {
+        return new Student("Marry",2,3.6, "male", Arrays.asList("swimming", "basketball","volleyball"));
+    };
+
+    static Supplier<List<Student>> studentsSupplier = () -> {
+
+        Student student1 = new Student("Adam",2,3.6, "male",Arrays.asList("swimming", "basketball","volleyball"));
+        Student student2 = new Student("Jenny",2,3.8,"female", Arrays.asList("swimming", "gymnastics","soccer"));
+
+        Student student3 = new Student("Emily",3,4.0,"female", Arrays.asList("swimming", "gymnastics","aerobics"));
+        Student student4 = new Student("Dave",3,3.9,"male", Arrays.asList("swimming", "gymnastics","soccer"));
+
+        Student student5 = new Student("Sophia",4,3.5,"female", Arrays.asList("swimming", "dancing","football"));
+        Student student6 = new Student("James",4,3.9,"male", Arrays.asList("swimming", "basketball","baseball","football"));
+
+        return Arrays.asList(student1,student2,student3,student4,student5,student6);
+    };
+
+    static void main() {
+        System.out.println("New Student Created : ");
+        System.out.println(studentSupplier.get());
+
+        System.out.println("New Students Created : ");
+        System.out.println(studentsSupplier.get());
+
+    }
+
+}
