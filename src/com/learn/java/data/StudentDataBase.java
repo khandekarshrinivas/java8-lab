@@ -2,6 +2,7 @@ package com.learn.java.data;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class StudentDataBase {
 
@@ -30,4 +31,8 @@ public class StudentDataBase {
         List<Student> students = Arrays.asList(student1,student2,student3,student4,student5,student6);
         return students;
     }
+
+    public static Supplier<Student> studentSupplier = () -> {
+        return new Student("Adam",2,3.6, "male",Arrays.asList("swimming", "basketball","volleyball"));
+    };
 }

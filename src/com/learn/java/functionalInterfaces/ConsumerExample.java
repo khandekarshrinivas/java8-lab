@@ -8,20 +8,20 @@ import java.util.function.Consumer;
 
 public class ConsumerExample {
 
-    static Consumer<Student> c2 = student -> System.out.println(student);
-    static Consumer<Student> c3 = student -> System.out.println(student.getName());
-    static Consumer<Student> c4 = student -> System.out.println(student.getActivities());
+    static Consumer<Student> c1 = student -> System.out.println(student);
+    static Consumer<Student> c2 = student -> System.out.println(student.getName());
+    static Consumer<Student> c3 = student -> System.out.println(student.getActivities());
 
     public static void getAllStudents() {
 
         List<Student> studentList = StudentDataBase.getAllStudents();
-        studentList.forEach(c2);
+        studentList.forEach(c1);
     }
 
     public static void printNameAndActivities() {
 
         List<Student> studentList = StudentDataBase.getAllStudents();
-        studentList.forEach( s -> c3.andThen(c4).accept(s));
+        studentList.forEach( s -> c2.andThen(c3).accept(s));
 
     }
 
@@ -30,7 +30,7 @@ public class ConsumerExample {
 
         studentList.forEach(student -> {
             if(student.getGradeLevel() >= 3 && student.getGpa() >=3.9)
-                c3.andThen(c4).accept(student);
+                c2.andThen(c3).accept(student);
         });
     }
 
