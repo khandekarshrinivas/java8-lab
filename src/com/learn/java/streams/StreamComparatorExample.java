@@ -22,7 +22,7 @@ public class StreamComparatorExample {
                 .collect(toList());
     }
 
-    public static List<Student> sortStudentsByGrade(List<Student> students) {
+    public static List<Student> sortStudentsByGradeDESC(List<Student> students) {
         return students.stream()
                 .sorted(Comparator.comparing(Student::getGradeLevel).reversed())
                 .collect(toList());
@@ -37,6 +37,6 @@ public class StreamComparatorExample {
         sortStudentsByGpa(studentList).forEach(System.out::println);
 
         System.out.println("Students Sort by Grade DESC : ");
-        sortStudentsByGrade(studentList).forEach(System.out::println);
+        sortStudentsByGradeDESC(studentList).forEach(System.out::println);
     }
 }

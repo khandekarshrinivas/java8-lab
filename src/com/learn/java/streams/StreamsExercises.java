@@ -3,9 +3,11 @@ package com.learn.java.streams;
 import com.learn.java.data.Student;
 import com.learn.java.data.StudentDataBase;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 public class StreamsExercises {
 
@@ -15,8 +17,9 @@ public class StreamsExercises {
     // Example: ["Jenny - 3.8", "Mike - 3.9"]
     // Note: The GPA should be included as is, without rounding
     public static List<String> namesWithGpa(List<Student> students) {
-        // TODO: Implement using streams
-        return null;
+        return students.stream()
+                .map(student -> student.getName() + " - " + student.getGpa())
+                .collect(Collectors.toList());
     }
 
     // Exercise 2: Set of all unique student activities
@@ -25,8 +28,9 @@ public class StreamsExercises {
     // Example: ["swimming", "basketball", "volleyball", "dancing"]
     // Note: Duplicates should be automatically removed
     public static Set<String> uniqueActivities(List<Student> students) {
-        // TODO: Implement using streams
-        return null;
+        return students.stream()
+                .flatMap(student -> student.getActivities().stream())
+                .collect(Collectors.toSet());
     }
 
     // Exercise 3: Map of student name to their activity count
@@ -35,8 +39,11 @@ public class StreamsExercises {
     // Example: {"Jenny": 3, "Mike": 2} where numbers represent activity count
     // Note: Students with no activities should have count 0
     public static Map<String, Integer> nameToActivityCount(List<Student> students) {
-        // TODO: Implement using streams
-        return null;
+        return students.stream()
+                .collect(Collectors.toMap(
+                        student -> student.getName(),
+                        student -> student.getActivities().size())
+                );
     }
 
     // Exercise 4: List of names of students with more than 2 notebooks
@@ -65,8 +72,10 @@ public class StreamsExercises {
     // Example: If Jenny has 3.8 GPA and Mike has 3.2, return ["Jenny"]
     // Note: Only include names, not GPAs, in the output list
     public static List<String> namesWithHighGpa(List<Student> students) {
-        // TODO: Implement using streams
-        return null;
+        return students.stream()
+                .filter(student -> student.getGpa() > 3.5)
+                .map(Student::getName)
+                .collect(Collectors.toList());
     }
 
     public static void main(String[] args) {
