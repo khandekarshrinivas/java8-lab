@@ -1,6 +1,5 @@
 package com.learn.java.streams;
 
-import com.learn.java.data.Student;
 import com.learn.java.data.StudentDataBase;
 
 public class StreamsMatchExample {
@@ -24,7 +23,6 @@ public class StreamsMatchExample {
 
         System.out.println("Result of AllMatch with 3.9 gpa is " + allMatch(3.9));
         System.out.println("Result of AllMatch with 3.5 gpa is " + allMatch(3.5));
-
 
         System.out.println("Result of AnyMatch with 3.9 gpa is " + anyMatch(3.9));
         System.out.println("Result of AnyMatch with 5.0 gpa is " + anyMatch(5.0));
