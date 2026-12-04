@@ -20,34 +20,8 @@ public class StreamFlatMapExample {
     }
 
 
-    public static List<String> printUniqueStudentActivities(List<Student> students) {
-        return students.stream()
-                .map(Student::getActivities)
-                .flatMap(List::stream)
-                .distinct()
-                .sorted()
-                .collect(toList());
-    }
-
-    public static long getStudentActivitiesCount(List<Student> students)  {
-        return students.stream()
-                .map(Student::getActivities)
-                .flatMap(List::stream)
-                .distinct()
-                .count();
-    }
-    public static Map<String, Long> getStudentActivitiesGroupCount(List<Student> students)  {
-        return students.stream()
-                .map(Student::getActivities)
-                .flatMap(List::stream)
-                .collect(Collectors.groupingBy(s -> s, Collectors.counting()));
-    }
-
     static void main() {
         List<Student> students = StudentDataBase.getAllStudents();
         System.out.println("Student Activities : " + printAllActivities(students));
-        System.out.println("Unique Student Activities : " + printUniqueStudentActivities(students));
-        System.out.println("Unique Student Activities Count : " + getStudentActivitiesCount(students));
-        System.out.println("Student Activities And Their Count : " + getStudentActivitiesGroupCount(students));
     }
 }
