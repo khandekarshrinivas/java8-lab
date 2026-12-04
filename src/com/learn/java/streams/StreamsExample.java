@@ -20,7 +20,17 @@ public class StreamsExample {
         Predicate<Student> studentGradePredicate = student -> student.getGradeLevel() >= 3;
         Predicate<Student> studentGpaPredicate = student -> student.getGpa() >= 3.9;
         Map<String, List<String>> studentMap1 = StudentDataBase.getAllStudents().stream()
-                .filter(studentGradePredicate.and(studentGpaPredicate))
+                .peek((student -> {
+                    System.out.println(student);
+                }))
+                .filter(studentGradePredicate)
+                .peek((student -> {
+                    System.out.println("After 1 st Filter" + student);
+                }))
+                .filter(studentGpaPredicate)
+                .peek((student -> {
+                    System.out.println("After 2nd Filter" + student);
+                }))
                 .collect(Collectors.toMap(Student::getName, Student::getActivities));
         System.out.println(studentMap1);
 
