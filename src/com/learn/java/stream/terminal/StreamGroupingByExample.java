@@ -3,9 +3,7 @@ package com.learn.java.stream.terminal;
 import com.learn.java.data.Student;
 import com.learn.java.data.StudentDataBase;
 
-import java.util.IntSummaryStatistics;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -38,6 +36,15 @@ public class StreamGroupingByExample {
                         Collectors.summingInt(Student::getNoteBooks)));
     }
 
+    public static Map<String, Set<Student>> threeArgumentGroupingBy_1() {
+        return StudentDataBase.getAllStudents()
+                .stream()
+                .collect(Collectors.groupingBy(Student::getGender,
+                        LinkedHashMap::new,
+                        Collectors.toSet())
+                );
+    }
+
 
 
     static void main() {
@@ -53,5 +60,7 @@ public class StreamGroupingByExample {
         System.out.println();
         System.out.println("Two Level Grouping: " + twoLevelGrouping_2());
 
+        System.out.println();
+        System.out.println("Three Argument Grouping: " + threeArgumentGroupingBy_1());
     }
 }
