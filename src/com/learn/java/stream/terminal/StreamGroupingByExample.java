@@ -45,6 +45,28 @@ public class StreamGroupingByExample {
                 );
     }
 
+    public static Map<Integer, Student> calculateTopGpa() {
+        return StudentDataBase.getAllStudents()
+                .stream()
+                .collect(Collectors.groupingBy(Student::getGradeLevel,
+                        Collectors.collectingAndThen(
+                                Collectors.maxBy(Comparator.comparing(Student::getGpa)),
+                                Optional::get
+                        )
+                ));
+    }
+
+    public static Map<Integer, Student> calculateLeastGpa() {
+        return StudentDataBase.getAllStudents()
+                .stream()
+                .collect(Collectors.groupingBy(Student::getGradeLevel,
+                        Collectors.collectingAndThen(
+                                Collectors.minBy(Comparator.comparing(Student::getGpa)),
+                                Optional::get
+                        )
+                ));
+    }
+
 
 
     static void main() {
@@ -62,5 +84,11 @@ public class StreamGroupingByExample {
 
         System.out.println();
         System.out.println("Three Argument Grouping: " + threeArgumentGroupingBy_1());
+
+        System.out.println();
+        System.out.println("Calculate Top Gpa in every grade level: " + calculateTopGpa());
+
+        System.out.println();
+        System.out.println("Calculate Least Gpa in every grade level: " + calculateLeastGpa());
     }
 }
