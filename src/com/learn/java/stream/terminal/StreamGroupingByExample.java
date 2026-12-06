@@ -31,10 +31,10 @@ public class StreamGroupingByExample {
                         Collectors.groupingBy(student -> student.getGpa() >= 3.8 ? "OUTSTANDING" : "AVERAGE")));
     }
 
-    public static Map<Integer, Integer> twoLevelGrouping_2() {
+    public static Map<String, Integer> twoLevelGrouping_2() {
         return StudentDataBase.getAllStudents()
                 .stream()
-                .collect(Collectors.groupingBy(Student::getGradeLevel,
+                .collect(Collectors.groupingBy(Student::getGender,
                         Collectors.summingInt(Student::getNoteBooks)));
     }
 
