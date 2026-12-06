@@ -28,11 +28,7 @@ public class StreamsLimitSkipExample {
         else
             System.out.println("Input List is empty!!");
 
-        Optional<Integer> skipResult = skip( integerList);
-        if (skipResult.isPresent())
-            System.out.println("The skip result is : " + skipResult.get());
-        else
-            System.out.println("Input List is empty!!");
+         
 
 
     }
