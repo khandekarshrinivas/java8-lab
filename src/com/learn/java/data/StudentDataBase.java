@@ -2,6 +2,7 @@ package com.learn.java.data;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 public class StudentDataBase {
@@ -33,6 +34,11 @@ public class StudentDataBase {
     }
 
     public static Supplier<Student> studentSupplier = () -> {
-        return new Student("Adam",2,3.6, "male",Arrays.asList("swimming", "basketball","volleyball"), 10);
+        Bike bike = new Bike();
+        bike.setName("Jupyter");
+        bike.setModel("111 CC");
+        Student student =  new Student("Adam",2,3.6, "male",Arrays.asList("swimming", "basketball","volleyball"), 10);
+        student.setBike(Optional.ofNullable(bike));
+        return student;
     };
 }
