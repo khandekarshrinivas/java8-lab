@@ -16,6 +16,8 @@ public class StreamFlatMapExample {
         return students.stream() // Stream<Student>
                 .map(Student::getActivities) // Stream<List<String>>
                 .flatMap(List::stream) //Stream<String>
+                .distinct()
+                .sorted()
                 .collect(toList());
     }
 
