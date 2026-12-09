@@ -57,7 +57,23 @@ public class ZoneDateTimeExample {
         LocalDateTime localDateTime3 = LocalDateTime.ofInstant(Instant.now(), ZoneId.of("+05:30"));
         System.out.println("Instant LocalDate time :" +localDateTime3);
 
+        /**
+         * Convert LocalDateTime to ZonedDateTime
+         */
+        LocalDateTime localDateTime4 = LocalDateTime.now();
+        System.out.println("localDateTime4 = " + localDateTime4);
 
+        ZonedDateTime  zonedDateTime1 = localDateTime.atZone(ZoneId.of("America/Chicago"));
+        System.out.println("zonedDateTime1 = " + zonedDateTime1);
+
+        ZonedDateTime zonedDateTime2 = Instant.now().atZone(ZoneId.of("America/Detroit"));
+        System.out.println("zonedDateTime2 = " + zonedDateTime2);
+
+        /**
+         * Convert LocalDateTime to OffsetDateTime
+         */
+        OffsetDateTime offsetDateTime = localDateTime.atOffset(ZoneOffset.of("-6"));
+        System.out.println("OffsetDateTime = " +offsetDateTime);
 
     }
 }
